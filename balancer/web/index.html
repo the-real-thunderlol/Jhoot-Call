@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhooti Call</title>
+<style>
+  /* One accent, orange, for things you can press. Everything else is black on white (white on black in dark mode). */
+  :root { --bg: #ffffff; --text: #111111; --muted: #5f5f5f; --line: #e3e3e3; --accent: #e8590c; --on-accent: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000000; --text: #f5f5f5; --muted: #a3a3a3; --line: #2b2b2b; --accent: #ff7a1a; --on-accent: #000000; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Segoe UI", "Noto Nastaliq Urdu", Tahoma, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  header strong { font-size: 19px; }
+  button, .button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 6px; border: 1px solid var(--accent); padding: 11px 20px; text-decoration: none; display: inline-block; text-align: center; }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .secondary { background: transparent; color: var(--accent); }
+  .link { background: none; border: 0; padding: 6px 0; color: var(--accent); font-weight: 400; }
+  .dark { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .intro { padding: 44px 0 36px; }
+  .intro h1 { margin: 0 0 20px; font-size: 32px; line-height: 1.35; }
+  section { border-top: 1px solid var(--line); padding: 28px 0; }
+  h2 { margin: 0 0 8px; font-size: 22px; }
+  h3 { margin: 0 0 4px; font-size: 18px; }
+  .rows > * + * { border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 16px; padding: 16px 0; }
+  .row div { flex: 1; }
+  .row p, .muted { margin: 0; color: var(--muted); }
+  .topic { padding: 16px 0; white-space: pre-line; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 0 40px; font-size: 14px; }
+  dialog { border: 1px solid var(--line); border-radius: 8px; padding: 28px 24px; max-width: 440px; width: calc(100% - 32px); background: var(--bg); color: var(--text); }
+  dialog::backdrop { background: rgba(0, 0, 0, .6); }
+  dialog h3 { font-size: 21px; margin-bottom: 6px; }
+  dialog .stack { display: grid; gap: 10px; margin-top: 20px; }
+  .qr { background: #ffffff; padding: 10px; width: fit-content; margin: 16px auto 6px; border: 1px solid var(--line); }
+  .qr svg { display: block; }
+  .center { text-align: center; }
+  .timer { font-size: 44px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 4px; }
+  td { padding: 9px 0; border-top: 1px solid var(--line); }
+  td:first-child { color: var(--muted); }
+  td:last-child { text-align: end; font-family: Consolas, monospace; font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="logo.png" alt="Jhooti Call" height="40" width="40">
+    <button class="link" id="lang"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1 data-t="tagline"></h1>
+    <a class="button primary" href="#practice" data-t="start"></a>
+  </div>
+
+  <section id="practice">
+    <h2 data-t="practice"></h2>
+    <p class="muted" data-t="practiceHint"></p>
+    <div class="rows" id="scams"></div>
+  </section>
+
+  <section>
+    <h2 data-t="tricks"></h2>
+    <div class="rows" id="tricks"></div>
+  </section>
+
+  <footer>Jhooti Call · Team 09: Dumb Coders · LUMS HackX</footer>
+</main>
+
+<!-- Step 1: how do you want to take the call? -->
+<dialog id="choose">
+  <h3 id="chooseTitle"></h3>
+  <p class="muted" data-t="chooseText"></p>
+  <div id="getApp">
+    <!-- On Android: a download button. Anywhere else: a QR code to scan with the phone. -->
+    <div class="stack" id="androidGet"><a class="button primary" href="JhootCall.apk" download data-t="download"></a></div>
+    <div class="center" id="otherGet">
+      <div class="qr" id="qr"></div>
+      <p class="muted" data-t="scan"></p>
+      <a class="link" href="JhootCall.apk" download data-t="downloadHere"></a>
+    </div>
+  </div>
+  <div class="stack">
+    <button class="secondary" id="inBrowser" data-t="inBrowser"></button>
+    <button class="link" data-close data-t="close"></button>
+  </div>
+</dialog>
+
+<!-- Step 2: the call itself, in the browser. -->
+<dialog id="call">
+  <p class="muted" id="callState"></p>
+  <div class="timer" id="timer">0:00</div>
+  <p class="muted" id="callHint"></p>
+  <table id="sample"></table>
+  <p class="muted" data-t="sampleNote"></p>
+  <div class="stack"><button class="dark" id="hangup"></button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+const API = (window.JHOOT_API || "").replace(/\/$/, "");
+const CALLS = (API || location.origin).replace(/^http/, "ws");  // live calls use the same address
+const TEXT = {
+  ur: {
+    tagline: "اصلی فراڈ کال سے پہلے نقلی کال پر مشق کریں۔", start: "کال کی مشق کریں",
+    practice: "کال کی مشق کریں", practiceHint: "ایک فراڈ منتخب کریں۔ نقلی فراڈیا آپ سے اردو میں بات کرے گا۔", callRow: "کال",
+    tricks: "فراڈیے کی چالیں",
+    chooseText: "لائیو کال ایپ میں بہتر چلتی ہے۔ آپ براؤزر میں بھی کال کر سکتے ہیں۔",
+    download: "ایپ ڈاؤن لوڈ کریں", scan: "اپنے اینڈرائیڈ فون سے اسکین کر کے ایپ ڈاؤن لوڈ کریں۔", downloadHere: "یا APK یہیں ڈاؤن لوڈ کریں",
+    inBrowser: "براؤزر میں جاری رکھیں", close: "بند کریں",
+    connecting: "کال مل رہی ہے…", live: "کال جاری ہے", ended: "کال ختم ہو گئی", failed: "کال نہیں مل سکی",
+    hintLive: "بولنے کے بعد جواب کا انتظار کریں۔", hintMic: "کال کے لیے مائیکروفون کی اجازت دیں۔",
+    hintSecure: "براؤزر میں کال کے لیے محفوظ (https) ایڈریس درکار ہے۔ فی الحال ایپ استعمال کریں۔",
+    sampleNote: "یہ معلومات فرضی ہیں۔ مشق میں صرف یہی استعمال کریں، اپنی اصلی معلومات کبھی نہ بتائیں۔",
+    hangup: "کال ختم کریں", back: "واپس", other: "English",
+    fields: { name: "نام", relative_name: "رشتہ دار کا نام", bank: "بینک", account_number: "اکاؤنٹ نمبر", card_last4: "کارڈ کے آخری چار ہندسے", otp: "OTP", cnic: "شناختی کارڈ نمبر", wallet_number: "موبائل والٹ نمبر", tracking_number: "ٹریکنگ نمبر", prize_amount: "انعامی رقم", customs_fee: "کسٹم فیس", demand_amount: "مانگی گئی رقم" },
+  },
+  en: {
+    tagline: "Practice with a fake scammer before a real one calls.", start: "Practice a call",
+    practice: "Practice a call", practiceHint: "Pick a scam. The fake scammer will talk to you in Urdu.", callRow: "Call",
+    tricks: "The scammer's tricks",
+    chooseText: "The live call works best in the app. You can also take it in your browser.",
+    download: "Download the app", scan: "Scan with your Android phone to download the app.", downloadHere: "or download the APK here",
+    inBrowser: "Continue in browser", close: "Close",
+    connecting: "Connecting…", live: "Call in progress", ended: "Call ended", failed: "Could not connect the call",
+    hintLive: "After you speak, wait for the reply.", hintMic: "Allow the microphone to take the call.",
+    hintSecure: "Calls in the browser need a secure (https) address. Please use the app for now.",
+    sampleNote: "These details are made up. Use only these in practice, never your real ones.",
+    hangup: "Hang up", back: "Back", other: "اردو",
+    fields: { name: "Name", relative_name: "Relative's name", bank: "Bank", account_number: "Account number", card_last4: "Card last 4 digits", otp: "OTP", cnic: "ID card number", wallet_number: "Mobile wallet number", tracking_number: "Tracking number", prize_amount: "Prize amount", customs_fee: "Customs fee", demand_amount: "Amount demanded" },
+  },
+};
+let lang = localStorage.getItem("lang") === "en" ? "en" : "ur";
+let chosen = null;  // the scam the visitor picked
+const $ = id => document.getElementById(id);
+const t = () => TEXT[lang];
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const getJson = path => fetch(API + path).then(r => r.json());
+
+async function render() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(n => { n.textContent = t()[n.dataset.t]; });
+  $("lang").textContent = t().other;
+
+  // The same content the app shows, from the same API.
+  const [tricks, scams] = await Promise.all([getJson(`/learn?lang=${lang}`), getJson(`/scams?lang=${lang}`)]);
+  $("scams").replaceChildren(...scams.map(s => {
+    const row = el("div", "row"), words = el("div");
+    words.append(el("h3", "", s.title), el("p", "", s.summary));
+    const call = el("button", "primary", t().callRow);
+    call.onclick = () => openChoice(s);
+    row.append(words, call);
+    return row;
+  }));
+  $("tricks").replaceChildren(...tricks.map(s => {
+    const topic = el("div", "topic");
+    topic.append(el("h3", "", s.title), document.createTextNode(s.body));
+    return topic;
+  }));
+}
+
+// ---------- Step 1: app or browser ----------
+
+function openChoice(scam) {
+  chosen = scam;
+  $("chooseTitle").textContent = scam.title;
+  const android = /Android/i.test(navigator.userAgent);
+  $("androidGet").hidden = !android;
+  $("otherGet").hidden = android;
+  if (!android) {
+    // A computer cannot install the app, so show a code the phone can scan to download it.
+    const code = qrcode(0, "M");
+    code.addData(new URL("JhootCall.apk", location.href).href);
+    code.make();
+    $("qr").innerHTML = code.createSvgTag({ cellSize: 5, margin: 0 });
+  }
+  $("choose").showModal();
+}
+document.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => b.closest("dialog").close(); });
+$("inBrowser").onclick = () => { $("choose").close(); startCall(chosen); };
+
+// ---------- Step 2: the call, in the browser ----------
+// Same call path as the app: a WebSocket carrying 20 ms pieces of 16-bit 8 kHz mono audio each way.
+
+const RATE = 8000, FRAME = 160;
+let call = null;
+
+function setState(state, hint) {
+  $("callState").textContent = t()[state];
+  $("callHint").textContent = hint || "";
+  $("hangup").textContent = state === "ended" || state === "failed" ? t().back : t().hangup;
+}
+
+/** Changes the sample rate of a block of audio by straight-line interpolation. */
+function resample(input, from, to) {
+  if (from === to) return input;
+  const out = new Float32Array(Math.round(input.length * to / from));
+  for (let i = 0; i < out.length; i++) {
+    const pos = i * from / to, a = Math.floor(pos), b = Math.min(a + 1, input.length - 1);
+    out[i] = input[a] + (input[b] - input[a]) * (pos - a);
+  }
+  return out;
+}
+
+async function startCall(scam) {
+  $("sample").replaceChildren();
+  $("timer").textContent = "0:00";
+  setState("connecting", t().hintMic);
+  $("call").showModal();
+  if (!window.isSecureContext || !navigator.mediaDevices) {
+    return setState("failed", t().hintSecure);  // browsers only give the microphone to secure pages
+  }
+  const state = call = { seconds: 0, live: false, done: false, pending: [], playAt: 0 };
+  const finish = outcome => {
+    if (state.done) return;
+    state.done = true;
+    clearInterval(state.clock);
+    if (state.socket && state.socket.readyState <= 1) state.socket.close();
+    if (state.stream) state.stream.getTracks().forEach(track => track.stop());
+    if (state.audio) state.audio.close();
+    if (call === state) setState(outcome);
+  };
+  state.finish = finish;
+  try {
+    const [info, sample] = await Promise.all([getJson(`/scams/${scam.id}/call`), getJson(`/scams/${scam.id}/sample?lang=${lang}`)]);
+    $("sample").replaceChildren(...Object.entries(sample).map(([key, value]) => {
+      const row = el("tr");
+      row.append(el("td", "", t().fields[key] || key), el("td", "", value));
+      return row;
+    }));
+
+    state.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+    const audio = state.audio = new (window.AudioContext || window.webkitAudioContext)();
+    const socket = state.socket = new WebSocket(`${CALLS}/call/${info.code}`);
+    socket.binaryType = "arraybuffer";
+
+    // Speaker: play each piece right after the one before it.
+    socket.onmessage = event => {
+      const pcm = new Int16Array(event.data), samples = new Float32Array(pcm.length);
+      for (let i = 0; i < pcm.length; i++) samples[i] = pcm[i] / 32768;
+      const heard = resample(samples, RATE, audio.sampleRate);
+      const buffer = audio.createBuffer(1, heard.length, audio.sampleRate);
+      buffer.copyToChannel(heard, 0);
+      const source = audio.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audio.destination);
+      state.playAt = Math.max(state.playAt, audio.currentTime + 0.06);
+      source.start(state.playAt);
+      state.playAt += buffer.duration;
+    };
+    socket.onopen = () => {
+      state.live = true;
+      setState("live", t().hintLive);
+      state.clock = setInterval(() => {
+        state.seconds++;
+        $("timer").textContent = `${Math.floor(state.seconds / 60)}:${String(state.seconds % 60).padStart(2, "0")}`;
+      }, 1000);
+    };
+    socket.onclose = () => finish(state.live ? "ended" : "failed");
+    socket.onerror = () => finish(state.live ? "ended" : "failed");
+
+    // Microphone: cut what it hears into 20 ms pieces and send them.
+    const mic = audio.createMediaStreamSource(state.stream);
+    const tap = audio.createScriptProcessor(2048, 1, 1);
+    tap.onaudioprocess = event => {
+      if (socket.readyState !== 1) return;
+      state.pending.push(...resample(event.inputBuffer.getChannelData(0), audio.sampleRate, RATE));
+      while (state.pending.length >= FRAME) {
+        const piece = Int16Array.from(state.pending.splice(0, FRAME), v => Math.max(-1, Math.min(1, v)) * 32767);
+        socket.send(piece.buffer);
+      }
+    };
+    mic.connect(tap);
+    tap.connect(audio.destination);  // needed for the tap to run; it outputs silence
+  } catch (error) {
+    console.error("call failed:", error);
+    finish("failed");
+  }
+}
+
+$("hangup").onclick = () => {
+  if (call && !call.done) call.finish("ended");
+  else $("call").close();
+};
+$("call").addEventListener("close", () => { if (call && !call.done) call.finish("ended"); });
+$("lang").onclick = () => {
+  lang = lang === "ur" ? "en" : "ur";
+  localStorage.setItem("lang", lang);
+  render();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# HTTPS for jhooti-call.com. Traefik (built into k3s) gets a free Let's Encrypt certificate by
+# itself once the domain points at this server. Apply once on the balancer:
+#   k3s kubectl apply -f k8s/https.yaml
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    additionalArguments:
+      - "--certificatesresolvers.le.acme.storage=/data/acme.json"
+      - "--certificatesresolvers.le.acme.tlschallenge=true"
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: https
+  namespace: jhoot
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.tls.certresolver: le
+spec:
+  rules:
+    - host: jhooti-call.com
+      http: &routes
+        paths:
+          - { path: /call, pathType: Prefix, backend: { service: { name: controller, port: { number: 8090 } } } }
+          - { path: /learn, pathType: Prefix, backend: { service: { name: api, port: { number: 80 } } } }
+          - { path: /scams, pathType: Prefix, backend: { service: { name: api, port: { number: 80 } } } }
+          - { path: /health, pathType: Prefix, backend: { service: { name: api, port: { number: 80 } } } }
+          - { path: /, pathType: Prefix, backend: { service: { name: web, port: { number: 80 } } } }
+    - host: www.jhooti-call.com
+      http: *routes

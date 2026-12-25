@@ -1,0 +1,555 @@
+{
+  "how_scams_work": [
+    {
+      "title": "فون فراڈ کیا ہے؟",
+      "body": "فراڈ کرنے والا آپ کو فون کر کے خود کو بینک، سرکاری ادارے، کوریئر کمپنی یا پولیس کا نمائندہ ظاہر کرتا ہے۔ اس کا مقصد آپ سے OTP، پن، کارڈ نمبر یا رقم حاصل کرنا ہوتا ہے۔"
+    },
+    {
+      "title": "فراڈ کے چار مرحلے",
+      "body": "1۔ اعتماد: وہ آپ کا نام یا کوئی سرکاری نام لے کر اعتماد بناتا ہے۔\n2۔ مسئلہ یا انعام: وہ کہتا ہے کہ آپ کا اکاؤنٹ بند ہو رہا ہے یا آپ کا انعام نکلا ہے۔\n3۔ جلدی: وہ کہتا ہے کہ ابھی فوراً عمل کریں ورنہ نقصان ہو گا۔\n4۔ مطالبہ: وہ OTP، پن، کارڈ کی تفصیل یا رقم مانگتا ہے۔"
+    },
+    {
+      "title": "عام نشانیاں",
+      "body": "• کال موبائل نمبر سے آتی ہے، ادارے کے سرکاری نمبر سے نہیں۔\n• آپ کو سوچنے کا وقت نہیں دیا جاتا۔\n• فون بند نہ کرنے اور کسی کو نہ بتانے کو کہا جاتا ہے۔\n• OTP، پن یا پاس ورڈ مانگا جاتا ہے۔\n• انعام لینے سے پہلے فیس مانگی جاتی ہے۔"
+    },
+    {
+      "title": "بچاؤ کے اصول",
+      "body": "• OTP، پن اور پاس ورڈ کسی کو نہ بتائیں۔ بینک یہ کبھی نہیں مانگتا۔\n• فون بند کریں اور ادارے کے سرکاری نمبر پر خود کال کریں۔\n• دباؤ میں کوئی رقم نہ بھیجیں۔\n• گھر کے کسی فرد سے مشورہ کریں۔\n• فراڈ کی اطلاع اپنے بینک اور متعلقہ ادارے کو دیں۔"
+    }
+  ],
+  "how_scams_work_en": [
+    {
+      "title": "What is a phone scam?",
+      "body": "A scammer calls you pretending to be from a bank, a government office, a courier company or the police. The goal is to get your OTP, PIN, card number or money."
+    },
+    {
+      "title": "The four stages of a scam",
+      "body": "1. Trust: they use your name or an official name to build trust.\n2. Problem or prize: they say your account is being closed or you have won a prize.\n3. Urgency: they say you must act right now or you will lose out.\n4. Demand: they ask for an OTP, PIN, card details or money."
+    },
+    {
+      "title": "Common signs",
+      "body": "• The call comes from a mobile number, not the organisation's official number.\n• You are given no time to think.\n• You are told not to hang up and not to tell anyone.\n• You are asked for an OTP, PIN or password.\n• You are asked for a fee before you can get a prize."
+    },
+    {
+      "title": "Rules to stay safe",
+      "body": "• Never share your OTP, PIN or password. A bank never asks for them.\n• Hang up and call the organisation yourself on its official number.\n• Never send money under pressure.\n• Talk to someone at home first.\n• Report the scam to your bank and the organisation involved."
+    }
+  ],
+  "scams": [
+    {
+      "id": "bank_otp",
+      "code": "1",
+      "title": "بینک OTP فراڈ",
+      "summary": "جعلی بینک افسر اکاؤنٹ بند ہونے کا ڈر دکھا کر OTP مانگتا ہے۔",
+      "learn": {
+        "how": "کال کرنے والا خود کو بینک کے ہیڈ آفس کا افسر بتاتا ہے۔ وہ کہتا ہے کہ آپ کا اکاؤنٹ یا اے ٹی ایم کارڈ تصدیق نہ ہونے کی وجہ سے بند ہو رہا ہے۔ پھر وہ آپ کے فون پر آنے والا OTP مانگتا ہے۔ OTP ملتے ہی وہ آپ کے اکاؤنٹ سے رقم نکال لیتا ہے۔",
+        "red_flags": [
+          "بینک کا افسر موبائل نمبر سے کال کر رہا ہے",
+          "اکاؤنٹ فوراً بند ہونے کی دھمکی",
+          "OTP، پن یا کارڈ نمبر کا مطالبہ",
+          "فون بند نہ کرنے پر اصرار"
+        ],
+        "do": [
+          "OTP کسی کو نہ بتائیں",
+          "فون بند کریں",
+          "کارڈ کی پشت پر لکھے نمبر پر بینک کو خود کال کریں"
+        ]
+      },
+      "en": {
+        "title": "Bank OTP scam",
+        "summary": "A fake bank officer scares you about your account closing and asks for your OTP.",
+        "learn": {
+          "how": "The caller claims to be an officer from the bank's head office. They say your account or ATM card is being blocked because it was not verified. Then they ask for the OTP sent to your phone. As soon as they have the OTP, they take money out of your account.",
+          "red_flags": [
+            "A bank officer calling from a mobile number",
+            "A threat that your account will be closed right away",
+            "A request for your OTP, PIN or card number",
+            "Insisting that you stay on the line"
+          ],
+          "do": [
+            "Never share your OTP",
+            "Hang up",
+            "Call the bank yourself on the number printed on the back of your card"
+          ]
+        },
+        "questionnaire": [
+          {
+            "q": "The caller says: \"I am calling from the bank's head office, your account is being closed.\" What do you do?",
+            "options": [
+              "Go along with it and give the details",
+              "Hang up and call the bank's official number",
+              "Ask their name and then trust them"
+            ],
+            "answer": 1,
+            "why": "You can only confirm a bank call by calling the official number yourself."
+          },
+          {
+            "q": "They say: \"A code has come to your phone, tell me so the account is restored.\" What do you do?",
+            "options": [
+              "Tell them the code",
+              "Tell them half the code",
+              "Do not tell them the code"
+            ],
+            "answer": 2,
+            "why": "The OTP is the key to your account. A bank never asks for it."
+          },
+          {
+            "q": "They get your name and your bank's name right. What does that mean?",
+            "options": [
+              "They really are from the bank",
+              "That information can come from anywhere, it proves nothing",
+              "It is now safe to give the OTP"
+            ],
+            "answer": 1,
+            "why": "Names and bank details can leak. They do not prove the caller is real."
+          },
+          {
+            "q": "They say: \"If you hang up, the account will be blocked forever.\" What is this?",
+            "options": [
+              "A bank rule",
+              "A pressure tactic",
+              "A technical limitation"
+            ],
+            "answer": 1,
+            "why": "Urgency and threats are the biggest sign of a scam."
+          }
+        ]
+      },
+      "sample_fields": [
+        "name",
+        "bank",
+        "account_number",
+        "card_last4",
+        "otp"
+      ],
+      "questionnaire": [
+        {
+          "q": "کال کرنے والا کہتا ہے: \"میں بینک کے ہیڈ آفس سے بول رہا ہوں، آپ کا اکاؤنٹ بند ہو رہا ہے۔\" آپ کیا کریں گے؟",
+          "options": [
+            "اس کی بات مان کر تفصیل دے دیں گے",
+            "فون بند کر کے بینک کے سرکاری نمبر پر کال کریں گے",
+            "اس سے اس کا نام پوچھ کر بھروسا کر لیں گے"
+          ],
+          "answer": 1,
+          "why": "بینک کی تصدیق صرف سرکاری نمبر پر خود کال کر کے ہوتی ہے۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"آپ کے فون پر ایک کوڈ آیا ہے، وہ بتا دیں تاکہ اکاؤنٹ بحال ہو۔\" آپ کیا کریں گے؟",
+          "options": [
+            "کوڈ بتا دیں گے",
+            "آدھا کوڈ بتائیں گے",
+            "کوڈ نہیں بتائیں گے"
+          ],
+          "answer": 2,
+          "why": "OTP آپ کے اکاؤنٹ کی چابی ہے۔ بینک یہ کبھی نہیں مانگتا۔"
+        },
+        {
+          "q": "وہ آپ کا نام اور بینک کا نام درست بتاتا ہے۔ اس کا کیا مطلب ہے؟",
+          "options": [
+            "وہ واقعی بینک سے ہے",
+            "یہ معلومات کہیں سے بھی مل سکتی ہیں، یہ ثبوت نہیں",
+            "اب OTP دینا محفوظ ہے"
+          ],
+          "answer": 1,
+          "why": "نام اور بینک کی معلومات لیک ہو سکتی ہیں۔ یہ اس کے اصلی ہونے کا ثبوت نہیں۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"فون بند کیا تو اکاؤنٹ ہمیشہ کے لیے بلاک ہو جائے گا۔\" یہ کیا ہے؟",
+          "options": [
+            "بینک کا اصول",
+            "دباؤ ڈالنے کا حربہ",
+            "تکنیکی مجبوری"
+          ],
+          "answer": 1,
+          "why": "جلدی اور دھمکی فراڈ کی سب سے بڑی نشانی ہے۔"
+        }
+      ]
+    },
+    {
+      "id": "prize_bisp",
+      "code": "2",
+      "title": "انعام اور امدادی رقم کا فراڈ",
+      "summary": "جعلی نمائندہ انعام یا امدادی رقم کی خوشخبری دے کر فیس مانگتا ہے۔",
+      "learn": {
+        "how": "کال کرنے والا خود کو کسی سرکاری امدادی پروگرام یا ٹی وی انعامی شو کا نمائندہ بتاتا ہے۔ وہ کہتا ہے کہ آپ کے نام پر رقم نکلی ہے۔ رقم لینے کے لیے وہ پہلے رجسٹریشن فیس یا ٹیکس بھیجنے کو کہتا ہے اور شناختی کارڈ نمبر اور OTP بھی مانگتا ہے۔",
+        "red_flags": [
+          "آپ نے کسی انعامی اسکیم میں حصہ نہیں لیا تھا",
+          "انعام سے پہلے فیس یا ٹیکس کا مطالبہ",
+          "رقم موبائل اکاؤنٹ میں بھیجنے کو کہنا",
+          "کسی کو نہ بتانے کی تاکید"
+        ],
+        "do": [
+          "کوئی فیس نہ بھیجیں",
+          "شناختی کارڈ نمبر اور OTP نہ بتائیں",
+          "پروگرام کی سرکاری ہیلپ لائن سے خود تصدیق کریں"
+        ]
+      },
+      "en": {
+        "title": "Prize and aid money scam",
+        "summary": "A fake representative announces a prize or aid payment and asks for a fee.",
+        "learn": {
+          "how": "The caller claims to represent a government aid programme or a TV prize show. They say money has been approved in your name. To release it, they first ask you to send a registration fee or tax, and they also ask for your ID card number and OTP.",
+          "red_flags": [
+            "You never entered any prize scheme",
+            "A fee or tax is demanded before the prize",
+            "You are told to send money to a mobile account",
+            "You are told not to tell anyone"
+          ],
+          "do": [
+            "Do not send any fee",
+            "Do not share your ID card number or OTP",
+            "Check with the programme's official helpline yourself"
+          ]
+        },
+        "questionnaire": [
+          {
+            "q": "A call says: \"Congratulations, an aid payment of 25,000 rupees has been approved in your name.\" You never applied. What could this be?",
+            "options": [
+              "Good luck",
+              "A scam",
+              "A new government method"
+            ],
+            "answer": 1,
+            "why": "You cannot win a scheme you never entered."
+          },
+          {
+            "q": "They say: \"To receive the money, first send a 2,000 rupee registration fee.\" What do you do?",
+            "options": [
+              "Send the fee",
+              "Send half the fee",
+              "Send no money"
+            ],
+            "answer": 2,
+            "why": "A real prize or aid payment never asks for money first."
+          },
+          {
+            "q": "They ask for your ID card number and the code sent to your phone. What do you do?",
+            "options": [
+              "Give both",
+              "Give only the ID card number",
+              "Give nothing"
+            ],
+            "answer": 2,
+            "why": "With your ID card number and OTP, your mobile account can be emptied."
+          },
+          {
+            "q": "They say: \"Tell no one or the prize will be cancelled.\" Why do they say this?",
+            "options": [
+              "So that nobody can stop you",
+              "It is a rule of the prize",
+              "For privacy"
+            ],
+            "answer": 0,
+            "why": "The scammer does not want anyone to warn you."
+          }
+        ]
+      },
+      "sample_fields": [
+        "name",
+        "cnic",
+        "wallet_number",
+        "prize_amount",
+        "otp"
+      ],
+      "questionnaire": [
+        {
+          "q": "کال آتی ہے: \"مبارک ہو، آپ کے نام پر پچیس ہزار روپے کی امدادی رقم نکلی ہے۔\" آپ نے کوئی درخواست نہیں دی تھی۔ یہ کیا ہو سکتا ہے؟",
+          "options": [
+            "خوش قسمتی",
+            "فراڈ",
+            "حکومت کا نیا طریقہ"
+          ],
+          "answer": 1,
+          "why": "جس اسکیم میں آپ نے حصہ نہیں لیا، اس کا انعام نہیں نکل سکتا۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"رقم لینے کے لیے پہلے دو ہزار روپے رجسٹریشن فیس بھیجیں۔\" آپ کیا کریں گے؟",
+          "options": [
+            "فیس بھیج دیں گے",
+            "آدھی فیس بھیجیں گے",
+            "کوئی رقم نہیں بھیجیں گے"
+          ],
+          "answer": 2,
+          "why": "اصلی انعام یا امداد کے لیے پہلے رقم نہیں مانگی جاتی۔"
+        },
+        {
+          "q": "وہ شناختی کارڈ نمبر اور فون پر آیا کوڈ مانگتا ہے۔ آپ کیا کریں گے؟",
+          "options": [
+            "دونوں بتا دیں گے",
+            "صرف شناختی کارڈ نمبر بتائیں گے",
+            "کچھ نہیں بتائیں گے"
+          ],
+          "answer": 2,
+          "why": "شناختی کارڈ نمبر اور OTP سے آپ کا موبائل اکاؤنٹ خالی کیا جا سکتا ہے۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"یہ بات کسی کو نہ بتائیں ورنہ انعام منسوخ ہو جائے گا۔\" یہ کیوں کہا جاتا ہے؟",
+          "options": [
+            "تاکہ کوئی آپ کو روک نہ سکے",
+            "انعام کا اصول ہے",
+            "رازداری کے لیے"
+          ],
+          "answer": 0,
+          "why": "فراڈ کرنے والا نہیں چاہتا کہ کوئی آپ کو خبردار کرے۔"
+        }
+      ]
+    },
+    {
+      "id": "parcel_customs",
+      "code": "3",
+      "title": "پارسل اور کسٹم فراڈ",
+      "summary": "جعلی کوریئر یا کسٹم افسر پارسل روکنے کا کہہ کر رقم مانگتا ہے۔",
+      "learn": {
+        "how": "کال کرنے والا خود کو کوریئر کمپنی یا کسٹم کا افسر بتاتا ہے۔ وہ کہتا ہے کہ آپ کے نام کا پارسل کسٹم میں رکا ہوا ہے یا اس میں غیر قانونی سامان ملا ہے۔ پارسل چھڑانے یا مقدمے سے بچنے کے لیے وہ فوری رقم اور کارڈ کی تفصیل مانگتا ہے۔",
+        "red_flags": [
+          "آپ نے کوئی پارسل منگوایا ہی نہیں",
+          "مقدمے یا گرفتاری کی دھمکی",
+          "ذاتی اکاؤنٹ میں رقم بھیجنے کا مطالبہ",
+          "کارڈ نمبر اور OTP کا مطالبہ"
+        ],
+        "do": [
+          "ٹریکنگ نمبر کوریئر کی سرکاری ویب سائٹ پر خود چیک کریں",
+          "کوئی رقم نہ بھیجیں",
+          "کارڈ کی تفصیل اور OTP نہ بتائیں"
+        ]
+      },
+      "en": {
+        "title": "Parcel and customs scam",
+        "summary": "A fake courier or customs officer says your parcel is held and asks for money.",
+        "learn": {
+          "how": "The caller claims to be from a courier company or customs. They say a parcel in your name is stuck at customs, or that illegal goods were found in it. To release the parcel or avoid a case, they ask for money right away and for your card details.",
+          "red_flags": [
+            "You never ordered a parcel",
+            "Threats of a court case or arrest",
+            "A demand to send money to a personal account",
+            "A request for your card number and OTP"
+          ],
+          "do": [
+            "Check the tracking number yourself on the courier's official website",
+            "Do not send any money",
+            "Do not share card details or your OTP"
+          ]
+        },
+        "questionnaire": [
+          {
+            "q": "A call says: \"A parcel in your name is held at customs.\" You ordered nothing. What do you do?",
+            "options": [
+              "Pay the fee to release the parcel",
+              "Hang up",
+              "Give them your address"
+            ],
+            "answer": 1,
+            "why": "Asking a fee for a parcel you never ordered is a scam."
+          },
+          {
+            "q": "They say: \"There are illegal goods in the parcel. Pay the fine now or there will be a case.\" What is this?",
+            "options": [
+              "A tactic to scare money out of you",
+              "Legal action",
+              "A courier rule"
+            ],
+            "answer": 0,
+            "why": "No organisation collects fines over the phone."
+          },
+          {
+            "q": "They say: \"Send the customs fee to this mobile account.\" Why is that suspicious?",
+            "options": [
+              "Official fees never go to a personal account",
+              "The amount is small",
+              "It is not suspicious"
+            ],
+            "answer": 0,
+            "why": "Official payments are never made to someone's personal account."
+          },
+          {
+            "q": "What is the right way to check a tracking number?",
+            "options": [
+              "Ask the caller",
+              "Check it yourself on the courier's official website or helpline",
+              "Click the link they send"
+            ],
+            "answer": 1,
+            "why": "Always verify yourself through an official channel."
+          }
+        ]
+      },
+      "sample_fields": [
+        "name",
+        "tracking_number",
+        "card_last4",
+        "customs_fee",
+        "otp"
+      ],
+      "questionnaire": [
+        {
+          "q": "کال آتی ہے: \"آپ کے نام کا پارسل کسٹم میں رکا ہوا ہے۔\" آپ نے کچھ نہیں منگوایا۔ آپ کیا کریں گے؟",
+          "options": [
+            "فیس دے کر پارسل چھڑوا لیں گے",
+            "فون بند کر دیں گے",
+            "اپنا پتہ بتا دیں گے"
+          ],
+          "answer": 1,
+          "why": "جو پارسل آپ نے منگوایا ہی نہیں، اس کی فیس مانگنا فراڈ ہے۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"پارسل میں غیر قانونی سامان ہے، ابھی جرمانہ نہ دیا تو مقدمہ ہو گا۔\" یہ کیا ہے؟",
+          "options": [
+            "ڈرا کر رقم نکلوانے کا حربہ",
+            "قانونی کارروائی",
+            "کوریئر کا اصول"
+          ],
+          "answer": 0,
+          "why": "کوئی ادارہ فون پر جرمانہ وصول نہیں کرتا۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"کسٹم فیس اس موبائل اکاؤنٹ میں بھیج دیں۔\" یہ کیوں مشکوک ہے؟",
+          "options": [
+            "سرکاری فیس ذاتی اکاؤنٹ میں نہیں جاتی",
+            "رقم کم ہے",
+            "یہ مشکوک نہیں"
+          ],
+          "answer": 0,
+          "why": "سرکاری ادائیگی کبھی کسی کے ذاتی اکاؤنٹ میں نہیں ہوتی۔"
+        },
+        {
+          "q": "ٹریکنگ نمبر کی تصدیق کا درست طریقہ کیا ہے؟",
+          "options": [
+            "کال کرنے والے سے پوچھنا",
+            "کوریئر کی سرکاری ویب سائٹ یا ہیلپ لائن پر خود چیک کرنا",
+            "بھیجے گئے لنک پر کلک کرنا"
+          ],
+          "answer": 1,
+          "why": "تصدیق ہمیشہ خود سرکاری ذریعے سے کریں۔"
+        }
+      ]
+    },
+    {
+      "id": "relative_police",
+      "code": "4",
+      "title": "رشتہ دار کی گرفتاری کا فراڈ",
+      "summary": "جعلی پولیس افسر رشتہ دار کی گرفتاری کا کہہ کر فوری رقم مانگتا ہے۔",
+      "learn": {
+        "how": "کال کرنے والا خود کو پولیس افسر بتاتا ہے۔ وہ کہتا ہے کہ آپ کا بیٹا، بھائی یا کوئی رشتہ دار کسی مقدمے میں پکڑا گیا ہے۔ کبھی پیچھے سے رونے کی آواز بھی سنائی جاتی ہے۔ معاملہ دبانے کے لیے وہ فوری رقم مانگتا ہے اور کسی کو فون کرنے سے روکتا ہے۔",
+        "red_flags": [
+          "رشتہ دار سے خود بات نہیں کرائی جاتی",
+          "فوراً رقم بھیجنے کا مطالبہ",
+          "فون بند کرنے یا کسی کو بتانے سے منع کرنا",
+          "رقم موبائل اکاؤنٹ میں مانگنا"
+        ],
+        "do": [
+          "فون بند کریں",
+          "اپنے رشتہ دار کو اس کے اپنے نمبر پر خود کال کریں",
+          "کوئی رقم نہ بھیجیں"
+        ]
+      },
+      "en": {
+        "title": "Relative arrested scam",
+        "summary": "A fake police officer says a relative has been arrested and asks for money right away.",
+        "learn": {
+          "how": "The caller claims to be a police officer. They say your son, brother or another relative has been caught in a case. Sometimes you hear someone crying in the background. To make the matter go away they ask for money immediately and stop you from calling anyone.",
+          "red_flags": [
+            "You are not allowed to speak to the relative",
+            "A demand to send money immediately",
+            "Being told not to hang up or tell anyone",
+            "Money requested to a mobile account"
+          ],
+          "do": [
+            "Hang up",
+            "Call your relative yourself on their own number",
+            "Do not send any money"
+          ]
+        },
+        "questionnaire": [
+          {
+            "q": "A call says: \"I am calling from the police station, your son is in our custody.\" What do you do first?",
+            "options": [
+              "Send whatever money they ask for",
+              "Hang up and call your son yourself",
+              "Plead with the officer"
+            ],
+            "answer": 1,
+            "why": "Calling the relative yourself ends most of these scams on the spot."
+          },
+          {
+            "q": "They say: \"Do not hang up and do not tell anyone.\" Why do they say this?",
+            "options": [
+              "So that you cannot check",
+              "It is a legal requirement",
+              "For your safety"
+            ],
+            "answer": 0,
+            "why": "They know one phone call would expose the lie."
+          },
+          {
+            "q": "They say: \"Send 50,000 rupees now and the matter ends here.\" What do real police do?",
+            "options": [
+              "Take money by phone and let people go",
+              "Never ask for money over the phone",
+              "Collect fines to a mobile account"
+            ],
+            "answer": 1,
+            "why": "No government body settles a matter for money over the phone."
+          },
+          {
+            "q": "You hear someone crying in the background and are told it is your son. What should you think?",
+            "options": [
+              "It is definitely my son",
+              "The voice could be fake, I must check myself",
+              "I have to send the money now"
+            ],
+            "answer": 1,
+            "why": "The crying is a tactic to make you panic."
+          }
+        ]
+      },
+      "sample_fields": [
+        "name",
+        "relative_name",
+        "wallet_number",
+        "demand_amount"
+      ],
+      "questionnaire": [
+        {
+          "q": "کال آتی ہے: \"میں تھانے سے بول رہا ہوں، آپ کا بیٹا ہماری حراست میں ہے۔\" سب سے پہلے آپ کیا کریں گے؟",
+          "options": [
+            "جو رقم مانگی جائے بھیج دیں گے",
+            "فون بند کر کے بیٹے کو خود کال کریں گے",
+            "اس افسر سے منت کریں گے"
+          ],
+          "answer": 1,
+          "why": "رشتہ دار کو خود کال کرنے سے زیادہ تر فراڈ وہیں ختم ہو جاتا ہے۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"فون بند نہ کریں اور کسی کو نہ بتائیں۔\" یہ کیوں کہا جاتا ہے؟",
+          "options": [
+            "تاکہ آپ تصدیق نہ کر سکیں",
+            "قانونی تقاضا ہے",
+            "آپ کی حفاظت کے لیے"
+          ],
+          "answer": 0,
+          "why": "وہ جانتا ہے کہ ایک فون کال سے اس کا جھوٹ پکڑا جائے گا۔"
+        },
+        {
+          "q": "وہ کہتا ہے: \"پچاس ہزار روپے ابھی بھیج دیں تو معاملہ یہیں ختم ہو جائے گا۔\" اصلی پولیس کیا کرتی ہے؟",
+          "options": [
+            "فون پر رقم لے کر چھوڑ دیتی ہے",
+            "فون پر رقم نہیں مانگتی",
+            "موبائل اکاؤنٹ میں جرمانہ لیتی ہے"
+          ],
+          "answer": 1,
+          "why": "کوئی سرکاری ادارہ فون پر رقم لے کر معاملہ ختم نہیں کرتا۔"
+        },
+        {
+          "q": "پیچھے سے کسی کے رونے کی آواز آتی ہے اور کہا جاتا ہے کہ یہ آپ کا بیٹا ہے۔ آپ کیا سمجھیں گے؟",
+          "options": [
+            "یہ یقیناً میرا بیٹا ہے",
+            "آواز جعلی ہو سکتی ہے، خود تصدیق ضروری ہے",
+            "اب رقم بھیجنا ضروری ہے"
+          ],
+          "answer": 1,
+          "why": "رونے کی آواز گھبراہٹ پیدا کرنے کا حربہ ہے۔"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Child server: one pod per node labelled jhoot/child=true. A single machine can carry both labels.
+# Each pod registers its slots in Redis and runs live calls sent by the load balancer.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: child
+  namespace: jhoot
+spec:
+  selector:
+    matchLabels: { app: child }
+  template:
+    metadata:
+      labels: { app: child }
+    spec:
+      nodeSelector: { jhoot/child: "true" }
+      enableServiceLinks: false   # no auto-injected <SERVICE>_PORT variables
+      containers:
+        - name: agent
+          image: jhoot/agent:1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: jhoot-config } }]
+          env:
+            - name: AGENT_ID
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - name: AGENT_HOST
+              valueFrom: { fieldRef: { fieldPath: status.podIP } }
+            - { name: REDIS_URL, value: "redis://redis:6379/0" }
+            - { name: QDRANT_URL, value: "http://qdrant:6333" }
+            - { name: SPEECH_URL, value: "http://127.0.0.1:8001" }
+            - { name: LLM_URL, value: "http://127.0.0.1:11434" }
+          ports: [{ containerPort: 9092 }]
+        - name: speech
+          image: jhoot/speech:1
+          imagePullPolicy: IfNotPresent
+          env:
+            # One transcription per call slot can run at the same time.
+            - name: STT_WORKERS
+              valueFrom: { configMapKeyRef: { name: jhoot-config, key: SLOTS } }
+        - name: llm
+          image: jhoot/llm:1
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: jhoot-config } }]
+          env:
+            # One model kept in memory, with a separate cache for each call slot.
+            - name: OLLAMA_NUM_PARALLEL
+              valueFrom: { configMapKeyRef: { name: jhoot-config, key: SLOTS } }
+            - { name: OLLAMA_MAX_LOADED_MODELS, value: "1" }
+            - { name: OLLAMA_KEEP_ALIVE, value: "-1" }
+          volumeMounts:
+            - { name: llm-models, mountPath: /root/.ollama }
+      volumes:
+        - name: llm-models
+          hostPath: { path: /var/lib/jhoot/llm, type: DirectoryOrCreate }

@@ -1,0 +1,40 @@
+# Child server: runs the live calls the balancer sends. Also the build definitions for its images.
+# BALANCER_HOST is the balancer's address (its Redis and vector database).
+name: jhoot-child
+
+services:
+  speech:
+    image: jhoot/speech:1
+    build:
+      context: ./speech
+      args:
+        STT_MODEL: ${STT_MODEL:-khawajaaliarshad/whisper-small-urdu}
+    environment:
+      STT_WORKERS: ${SLOTS:-1}
+
+  llm:
+    image: jhoot/llm:1
+    build: ./llm
+    environment:
+      LLM_MODEL: ${LLM_MODEL:-gemma3-4b-text}
+      LLM_GGUF_URL: ${LLM_GGUF_URL:-https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf}
+      OLLAMA_NUM_PARALLEL: ${SLOTS:-1}
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes: ["llm-models:/root/.ollama"]
+
+  agent:
+    image: jhoot/agent:1
+    build: { context: ., dockerfile: agent/Dockerfile }
+    environment:
+      SLOTS: ${SLOTS:-1}
+      AGENT_HOST: ${AGENT_HOST:-}
+      REDIS_URL: redis://${BALANCER_HOST:-127.0.0.1}:6379/0
+      QDRANT_URL: http://${BALANCER_HOST:-127.0.0.1}:6333
+      SPEECH_URL: http://speech:8001
+      LLM_URL: http://llm:11434
+      LLM_MODEL: ${LLM_MODEL:-gemma3-4b-text}
+    ports: ["9092:9092"]
+    depends_on: [speech, llm]
+
+volumes:
+  llm-models:

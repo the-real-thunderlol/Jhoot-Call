@@ -1,0 +1,35 @@
+# Balancer: everything the load balancer server runs. Also the build definitions for its images.
+# Public doors: 8000 = app API, 8090 = live calls (WebSocket). In Kubernetes the ingress puts both on port 80.
+name: jhoot-balancer
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["6379:6379"]   # children register their slots here
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]   # children look up script reactions here
+
+  api:
+    image: jhoot/api:1
+    build: { context: ., dockerfile: api/Dockerfile }
+    ports: ["8000:8000"]
+
+  telephony:
+    image: jhoot/telephony:1
+    build: ./telephony
+    environment:
+      ARI_PASSWORD: ${ARI_PASSWORD}
+
+  controller:
+    image: jhoot/controller:1
+    build: { context: ., dockerfile: controller/Dockerfile }
+    environment:
+      ARI_URL: http://telephony:8088
+      ARI_PASSWORD: ${ARI_PASSWORD}
+      REDIS_URL: redis://redis:6379/0
+      BRIDGE_ADDR: controller:9093
+    ports: ["8090:8090"]
+    depends_on: [redis, telephony]
